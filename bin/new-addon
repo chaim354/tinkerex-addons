@@ -7,7 +7,7 @@
 #   bin/new-addon <key> "<Title>" "<one-line description>" [--icon <glyph>]
 #
 # THE MANIFEST RULES ARE THE HOST'S, NOT THIS SCRIPT'S. It writes an entry that satisfies them, then
-# asks tinkerex's own `addons:check` (Maker::Addons::Registry's definition) whether it does. A copy of
+# asks tinkerex's own `addons:check` (Addons::Registry's definition) whether it does. A copy of
 # the rules here would drift from the ones the host enforces. The check runs when a tinkerex checkout
 # is beside this repo (TINKEREX_PATH, default ../tinkerex) and is skipped with a notice otherwise.
 require "fileutils"

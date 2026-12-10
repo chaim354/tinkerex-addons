@@ -3,12 +3,12 @@
 //
 // IT REPLACES A SERVER-SIDE RASTERIZE, AND THAT IS A REMOVAL OF WORK RATHER THAN A MOVE OF IT. The
 // retired Tools::OpenscadController#preview rendered the 3MF and then shelled out to
-// Maker::Previews::ThreeMf -> the `stl-thumbnailer` binary to turn it into a PNG. Measured on the
+// Previews::ThreeMf -> the `stl-thumbnailer` binary to turn it into a PNG. Measured on the
 // live chunk container through that exact path: render 0.31 s, rasterize 0.60 s — the picture cost
 // roughly twice the model, and held a Puma thread for the whole of it. Doing it here costs the
 // server nothing and gives the user the same interactive view the Files page already offers a saved
-// 3MF. (The saved file's LIBRARY thumbnail is unaffected either way: Maker::Addons::LibraryOutput
-// enqueues Maker::Previews::Enqueue for every file it writes, whatever produced the bytes.)
+// 3MF. (The saved file's LIBRARY thumbnail is unaffected either way: Addons::LibraryOutput
+// enqueues Previews::Enqueue for every file it writes, whatever produced the bytes.)
 //
 // THIS BUNDLE SHIPS NO THREE.JS BYTES. `three`, `three/addons/controls/OrbitControls.js` and
 // `three/addons/loaders/3MFLoader.js` are HOST importmap pins (the tinkerex repo's

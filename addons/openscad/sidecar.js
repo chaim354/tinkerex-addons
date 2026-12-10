@@ -85,7 +85,7 @@ export async function render3mf({ scad, params, signal }) {
 //
 //   - 503, or a 404 carrying no words of the sidecar's own: the service is not there. The host's
 //     proxy answers a BODY-LESS 404 for a sidecar it has no URL for, one it cannot reach and one
-//     that timed out (Tools::AddonsController#service), so a bare 404 means "not configured or not
+//     that timed out (Tools::AddonServicesController), so a bare 404 means "not configured or not
 //     running", never "no such thing".
 //   - any other 4xx, or a 404 the sidecar wrote words into: it answered and named the problem.
 //     coerce.py's "b: expected a number, got 'wide'" names the parameter to fix, which a status code

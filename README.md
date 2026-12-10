@@ -16,7 +16,7 @@ the full design.
 `Dockerfile` builds a minimal `nginx:1.27-alpine` image that does nothing but serve the contents of
 `addons/` as static files (`nginx.conf`). It's booted on the Unraid host as a Kamal accessory named
 `addons` (no `port:` — internal-only, reachable on the Kamal network as `tinkerex-addons`, the same
-pattern as the `boxes` and `openscad` GPL sidecars). The Rails app's `Maker::Addons::Source` fetches
+pattern as the `boxes` and `openscad` GPL sidecars). The Rails app's `Addons::Source` fetches
 from it via `ADDON_SOURCE_URL`, which takes precedence over the on-disk `ADDON_SOURCE_PATH` fallback
 Rails also supports for local dev.
 
@@ -70,7 +70,7 @@ reload. When it works, `bin/publish` ships it (see "Deploying").
 
 ### `manifests.json`
 
-An array of manifest objects. `Maker::Addons::Registry` (in the tinkerex repo) fetches this once
+An array of manifest objects. `Addons::Registry` (in the tinkerex repo) fetches this once
 per cache TTL (5 minutes) and builds one `Addon` per entry that passes validation. A manifest that
 fails validation is skipped, never raised on — one bad addon must never take `/tools` down — so in
 production it simply does not appear (the host's log names it). To find out why, ask the host:
@@ -193,7 +193,7 @@ bundle changing:
 |---|---|---|
 | `saveUrl` | string | POST here (`multipart/form-data`) to save output — the addon's one save door (`Tools::AddonsController#create`, the same endpoint every addon uses). |
 | `serviceUrl` | string | A BASE, not a complete URL — append `${service}/${path}` yourself (e.g. `` `${ctx.serviceUrl}boxes/generate` ``) to call a sidecar named in this addon's own `services` manifest entry. Ends in `/`. POST bodies are forwarded as JSON (`Content-Type: application/json`) regardless of how you send them — the host re-serializes whatever Rails parsed your request into; GET query params are forwarded as a query string. A service the manifest doesn't declare, or one the host has no `<NAME>_SIDECAR_URL` for, is a 404 — there's no way to distinguish "unknown" from "unconfigured" from the response. POST calls need `X-CSRF-Token: ctx.csrfToken` (this route is not CSRF-exempt, unlike the asset proxy). |
-| `statesUrl` | string | GET this directly (it's a complete URL, nothing to append) for this addon's own saved `Maker::AddonState` rows, scoped to the current user: `[{id, name, data, updated_at, files: [{node_id, role}]}]`, newest first. This is how a bundle lists (and relinks the output files of) a user's prior saves — a bundle has no direct database access of its own. |
+| `statesUrl` | string | GET this directly (it's a complete URL, nothing to append) for this addon's own saved `AddonState` rows, scoped to the current user: `[{id, name, data, updated_at, files: [{node_id, role}]}]`, newest first. This is how a bundle lists (and relinks the output files of) a user's prior saves — a bundle has no direct database access of its own. |
 | `folders` | array of `[label, id]` pairs | Library folders the user can save into, for populating a folder picker. |
 | `defaultFolder` | string | The folder id to preselect: the folder the tool was opened from, the reopened file's folder, or where this tool last saved. |
 | `csrfToken` | string | Send as the `X-CSRF-Token` header on the save POST and on any `serviceUrl` POST. |

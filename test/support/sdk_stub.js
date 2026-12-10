@@ -20,7 +20,7 @@ let armed = false
 let addonKey = null
 let teardownHandlers = []
 
-// The server's TOTAL capability map at host level 4 (app/services/maker/addons/host.rb).
+// The server's TOTAL capability map at host level 4 (app/models/addons/host.rb).
 export const CAPABILITIES = Object.freeze({
   "library:write": true,
   "library:read": true,
