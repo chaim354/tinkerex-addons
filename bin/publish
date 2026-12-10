@@ -2,7 +2,7 @@
 # ONE COMMAND FROM "I CHANGED A BUNDLE" TO "IT IS LIVE". Stops at the first failure:
 #
 #   1. tinkerex's addons:check — refuse to ship a manifest the host would skip, or an entry/pin file
-#      that is not there. The host's own rules (Maker::Addons::Registry), never a copy.
+#      that is not there. The host's own rules (Addons::Registry), never a copy.
 #   2. tinkerex's bin/secrets-preflight — `kamal accessory reboot` expands secrets through Ruby
 #      backticks, which discard exit status, so an unreadable secret becomes an EMPTY one silently
 #      (tinkerex docs/invariants/deploy-secrets.md).
@@ -12,7 +12,7 @@
 #      tag move was acknowledged, read back for a minute, then silently reverted at the origin, and
 #      a reboot inside that window redeployed the OLD image while reporting success.
 #
-# Then /tools picks up manifest changes within Maker::Addons::Registry::TTL (5 minutes) — the cache
+# Then /tools picks up manifest changes within Addons::Registry::TTL (5 minutes) — the cache
 # is deliberately not busted (spec 2026-10-17 §2).
 set -euo pipefail
 cd "$(dirname "$0")/.."

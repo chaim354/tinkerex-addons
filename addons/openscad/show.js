@@ -11,7 +11,7 @@ import { host } from "@maker/addon-sdk"
 // onDuplicate(state): open the editor on this design's source, prefilled with its params.
 //
 // THE "Download params.json" LINK IS NOT REPRODUCED. It was served by
-// Tools::AddonParamsController, which is addon-AGNOSTIC (`Maker::AddonState` is), stays in the host
+// Tools::AddonParamsController, which is addon-AGNOSTIC (`AddonState` is), stays in the host
 // and keeps working — it simply loses its only UI link when the ERB page goes. The same thing
 // already happened, silently, when boxes and generators migrated; naming it here is the difference
 // between a decision and a discovery.

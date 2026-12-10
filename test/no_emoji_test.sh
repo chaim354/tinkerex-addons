@@ -15,7 +15,7 @@
 # on purpose — a disclosure triangle, an arrow, an em dash — are not emoji and stay allowed.
 #
 # ONE EXEMPTION, AND IT IS NARROW: a manifest entry's `icon` VALUE. The key is REQUIRED (the host's
-# Maker::Addons::Registry::REQUIRED skips an entry without it), it is an emoji by convention (the
+# Addons::Registry::REQUIRED skips an entry without it), it is an emoji by convention (the
 # README's manifest table), and the host never draws it — the Tools gallery shows a monogram tile
 # instead (tinkerex app/views/tools/home/_addon_mark.html.erb). Everything else in manifests.json —
 # titles, descriptions, permission reasonings — IS drawn, so the rest of that file is walked string
